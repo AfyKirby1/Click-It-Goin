@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click-It-Goin: Infinite Clicker Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div id="golden-cookie-container"></div>
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="game-title">🍪 Click-It-Goin</h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Points:</span>
+                    <span id="points-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Per Click:</span>
+                    <span id="points-per-click" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Per Second:</span>
+                    <span id="points-per-second" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Prestige:</span>
+                    <span id="prestige-level" class="stat-value">0</span>
+                </div>
+            </div>
+            </div>
+            <div id="buff-container"></div>
+            <div id="news-ticker-container"><p id="news-ticker-content"></p></div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Click Area -->
+            <section class="click-section">
+                <div class="click-container">
+                    <button id="main-clicker" class="main-clicker">
+                        <img src="{{ url_for('static', filename='images/cookie.png') }}" alt="Golden Cookie" class="cookie-image">
+                        <div class="clicker-effects" id="click-effects"></div>
+                    </button>
+                    <div class="click-stats">
+                        <div class="click-power">
+                            <span>Click Power: </span>
+                            <span id="click-power-display">1</span>
+                        </div>
+                        <div class="total-clicks">
+                            <span>Total Clicks: </span>
+                            <span id="total-clicks-display">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Panels -->
+            <section class="game-panels">
+                <!-- Buildings Panel -->
+                <div class="panel buildings-panel">
+                    <h2 class="panel-title">🏗️ Buildings</h2>
+                    <div class="panel-content" id="buildings-container">
+                        <!-- Buildings will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Upgrades Panel -->
+                <div class="panel upgrades-panel">
+                    <h2 class="panel-title">⚡ Upgrades</h2>
+                    <div class="panel-content" id="upgrades-container">
+                        <!-- Upgrades will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Achievements Panel -->
+                <div class="panel achievements-panel">
+                    <h2 class="panel-title">🏆 Achievements</h2>
+                    <div class="panel-content" id="achievements-container">
+                        <!-- Achievements will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Prestige Panel -->
+                <div class="panel prestige-panel">
+                    <h2 class="panel-title">✨ Prestige</h2>
+                    <div class="panel-content" id="prestige-container">
+                        <!-- Prestige will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <div class="save-status" id="save-status">Ready to click!</div>
+            <div class="game-info">
+                <span>Click-It-Goin v1.0 | Built for Windows 11</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading Click-It-Goin...</h2>
+            <p>Preparing your clicking adventure!</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buildings.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/upgrades.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/achievements.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/prestige.js') }}"></script>
+</body>
+</html>
